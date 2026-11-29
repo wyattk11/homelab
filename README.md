@@ -8,6 +8,7 @@ The environment is built around two independent Proxmox VE hosts and is being ex
 
 - [Isolated Cybersecurity Range](infrastructure/cyber-range/README.md)
 - [Cyber Range Reconnaissance and Vulnerability Assessment](projects/cyber-range-recon/README.md)
+- [Scan Report Generator](projects/scan-report-generator/README.md)
 - [Pi-hole](services/pihole/README.md)
 - [Vaultwarden](services/vaultwarden/README.md)
 - [Tailscale](services/tailscale/README.md)
@@ -68,23 +69,27 @@ Both Proxmox hosts operate independently on the same network rather than as a cl
     Dell Proxmox                    Ryzen Proxmox
     pve (.200)                      pve2 (.201)
        |                               |
-       +-- Ubuntu Server (VM 100)      +-- Future Minecraft Server
-       |
-       +-- Pi-hole (CT 101)
-       |      |
-       |   Local DNS Filtering
-       |
-       +-- Vaultwarden (CT 102)
-       |      |
-       |   Docker + Caddy HTTPS
-       |
-       +-- Tailscale (CT 103)
+       +-- Ubuntu Server (VM 100)      +-- MineLab (VM 100)
+       |                               |      |
+       +-- Pi-hole (CT 101)            |   All the Mods 10 Minecraft Server
+       |      |                        |
+       |   Local DNS Filtering         +-- Jellyfin (planned)
+       |                               |      |
+       +-- Vaultwarden (CT 102)        |   Media Server
+       |      |                        |
+       |   Docker + Caddy HTTPS        +-- NAS (planned)
+       |                                      |
+       +-- Tailscale (CT 103)              Network Storage and Backups
        |      |
        |   Secure Remote Access
        |
        +-- Minecraft (VM 104)
        |      |
-       |   Existing Better Fantasy Server
+       |   Better Fantasy Minecraft Server
+       |
+       +-- Monitoring (CT 105)
+       |      |
+       |   Grafana Dashboards
        |
        +-- Isolated Cybersecurity Range
               |
@@ -140,9 +145,10 @@ Implemented additional security controls across both Proxmox hosts to protect ma
 - [x] Harden SSH authentication on Ryzen server
 - [x] Deploy vulnerable target systems for cybersecurity testing
 - [x] Rebuild capstone reconnaissance and vulnerability assessment in the cyber range
-- [ ] Deploy All the Mods 10 Minecraft server on Ryzen host
-- [ ] Automate backups for critical services
-- [ ] Build v2 automated scan report generator
+- [x] Deploy All the Mods 10 Minecraft server on Ryzen host
+- [x] Automate backups for critical services
+- [x] Build v2 automated scan report generator
+- [x] Manually verify scanner findings on vulnerable targets
 - [ ] Build a Windows Active Directory environment
 - [ ] Deploy centralized security monitoring with Wazuh
 - [ ] Develop automated detection and response workflows
